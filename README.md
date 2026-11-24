@@ -39,7 +39,7 @@ jadx plugins --install "github:zinja-coder:jadx-ai-mcp"
 ```
 
 Then install JADX MCP server manually (`uv tool install` installation method
-from README doesn't work, published package do not include files from `src/`). 
+from README doesn't work, published package do not include files from `src/`).
 Download the source archive and unpack it to `~/.local/share/jadx-mcp-server`:
 
 ```sh
@@ -51,6 +51,12 @@ mv ~/.local/share/jadx-mcp-server-main ~/.local/share/jadx-mcp-server
 ```
 
 To update server just rerun the commands above.
+
+Install OpenCode Browse:
+
+```sh
+curl -fsSL https://opencode.ai/browse/install | bash -s -- --no-modify-path
+```
 
 5. Install dotfiles:
 

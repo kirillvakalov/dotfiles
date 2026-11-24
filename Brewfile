@@ -1,5 +1,6 @@
 brew "anomalyco/tap/opencode-v2", trusted: true
 brew "pi-coding-agent"
+cask "antigravity-cli"
 cask "codex"
 
 brew "atuin"

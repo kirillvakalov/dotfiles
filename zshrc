@@ -58,6 +58,7 @@ alias uuid="uuidgen | tr '[:upper:]' '[:lower:]'"
 alias oc="opencode"
 alias jui='jjui'
 alias juf='JJ_FANCY=1 jjui'
+alias agy="agy --dangerously-skip-permissions"
 
 # PATH
 # This one is needed so 'gke-gcloud-auth-plugin' can be found
@@ -70,3 +71,5 @@ export ANDROID_USER_HOME="$HOME/.android"
 export PATH="$HOMEBREW_PREFIX/share/android-commandlinetools/build-tools/35.0.0:$PATH"
 export PATH="$HOMEBREW_PREFIX/share/android-commandlinetools/emulator:$PATH"
 export PATH="$HOMEBREW_PREFIX/share/android-commandlinetools/platform-tools:$PATH"
+# OpenCode Browse
+export PATH="$HOME/.local/bin:$PATH"

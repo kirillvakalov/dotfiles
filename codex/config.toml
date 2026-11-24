@@ -1,5 +1,5 @@
 approvals_reviewer = "guardian_subagent"
-model = "gpt-6.2-sol"
+model = "gpt-6.2-astra"
 model_reasoning_effort = "low"
 plan_mode_reasoning_effort = "low"
 approval_policy = "on-request"
@@ -35,6 +35,10 @@ trusted_hash = "sha256:3da181f6a6d78fa2e4446bb51881bea0b4d69562eb909961fa616df84
 command = "npx"
 args = ["-y", "rea-agents@6.9.0", "mcp"]
 startup_timeout_sec = 30
+
+[mcp_servers.browse]
+command = "browse"
+args = ["mcp"]
 
 [tui]
 vim_mode_default = true
