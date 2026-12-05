@@ -17,9 +17,7 @@ vim.opt.smartindent = true
 
 vim.api.nvim_create_autocmd('FileType', {
   pattern = 'go',
-  callback = function(args)
-    vim.bo[args.buf].tabstop = 4
-  end,
+  callback = function(args) vim.bo[args.buf].tabstop = 4 end,
 })
 
 vim.opt.ignorecase = true -- Ignore case in search
@@ -94,6 +92,7 @@ vim.api.nvim_create_autocmd('PackChanged', {
 })
 
 vim.pack.add({
+  'https://github.com/vague-theme/vague.nvim',
   'https://github.com/Aejkatappaja/sora',
   'https://github.com/nvim-treesitter/nvim-treesitter',
   'https://github.com/mason-org/mason.nvim',
@@ -108,8 +107,8 @@ vim.pack.add({
   'https://github.com/azorng/vision.nvim',
 })
 
-require('sora').setup({ italic = false })
-vim.cmd.colorscheme('sora')
+require('vague').setup({ italic = false })
+vim.cmd.colorscheme('vague')
 
 -- https://github.com/nvim-treesitter/nvim-treesitter/blob/main/SUPPORTED_LANGUAGES.md
 require('nvim-treesitter').install({
