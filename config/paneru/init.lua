@@ -29,7 +29,6 @@ paneru.setup({
 
 -- Add bundle IDs here for apps whose windows should tile
 local tiled_apps = {
-  'com.mitchellh.ghostty',
   'com.google.Chrome',
   'com.tinyspeck.slackmacgap',
   'com.superlogical.rex',
