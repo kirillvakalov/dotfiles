@@ -59,6 +59,7 @@ alias oc="opencode"
 alias jui='jjui'
 alias juf='JJ_FANCY=1 jjui'
 alias agy="agy --dangerously-skip-permissions"
+alias ga="gcloud auth login"
 
 # PATH
 # This one is needed so 'gke-gcloud-auth-plugin' can be found
