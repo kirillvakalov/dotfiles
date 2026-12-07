@@ -3,12 +3,5 @@
         email = 102545999+kirillvakalov@users.noreply.github.com
 [init]
         defaultBranch = main
-[push]
-        autoSetupRemote = true
-[pull]
-        rebase = true
-[alias]
-        l = log --oneline
-        s = status
 [url "git@github.com:"]
         insteadOf = https://github.com/
