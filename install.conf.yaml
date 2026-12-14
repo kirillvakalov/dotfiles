@@ -27,10 +27,6 @@
       glob: true
       force: true
       path: codex/skills/*
-    ~/.pi/agent/:
-      glob: true
-      force: true
-      path: pi/*
     ~/.docker/config.json:
       force: true
       path: docker/config.json
