@@ -30,17 +30,24 @@ cd dotfiles
 brew bundle
 ```
 
-4. Run to install Krew kubectl plugins and JADX AI MCP
-   (https://github.com/zinja-coder/jadx-ai-mcp):
+4. Install the kubectl plugins with Krew.
 
 ```sh
 kubectl krew upgrade && kubectl krew install ctx cnpg
+```
+
+### MCP servers and agent skills
+
+#### JADX
+
+Install the [JADX AI MCP plugin](https://github.com/zinja-coder/jadx-ai-mcp).
+
+```sh
 jadx plugins --install "github:zinja-coder:jadx-ai-mcp"
 ```
 
-Then install JADX MCP server manually (`uv tool install` installation method
-from README doesn't work, published package do not include files from `src/`).
-Download the source archive and unpack it to `~/.local/share/jadx-mcp-server`:
+Install the JADX MCP server from source because the package installed by
+`uv tool install` omits files from `src/`. Rerun these commands to update it.
 
 ```sh
 mkdir -p ~/.local/share
@@ -50,30 +57,33 @@ rm -rf ~/.local/share/jadx-mcp-server
 mv ~/.local/share/jadx-mcp-server-main ~/.local/share/jadx-mcp-server
 ```
 
-To update server just rerun the commands above.
+#### OpenCode Browse
 
-Install OpenCode Browse:
+Install Browse and register it in Antigravity.
 
 ```sh
 curl -fsSL https://opencode.ai/browse/install | bash -s -- --no-modify-path
+agy mcp add browse "$HOME/.local/bin/browse" mcp
 ```
 
-5. Install dotfiles:
+#### Slack MCP for Antigravity
 
-```sh
-./install
+Antigravity stores Slack token in MCP config file. That's why we're not
+tracking and shouldn't track its config with git.
+
+```zsh
+(read -rs 'token?Slack token: ' &&
+  agy mcp add --header "Authorization: Bearer ${token:?Missing token}" slack https://mcp.slack.com/mcp)
 ```
 
-6. Install the agent skills below.
-
-**[fframes](https://fframes.studio) for Codex, OpenCode and Antigravity**
+#### [fframes](https://fframes.studio) skill for Codex, OpenCode and Antigravity
 
 ```sh
 npx --yes skills add https://fframes.studio --skill fframes-video \
   --global --agent opencode codex antigravity-cli --copy --yes
 ```
 
-**[REA](https://github.com/morluto/rea/releases/tag/rea-agents-7.1.0) for OpenCode only**
+#### [REA](https://github.com/morluto/rea/releases/tag/rea-agents-7.1.0) only for OpenCode
 
 [OpenCode](config/opencode/opencode.json) already starts the REA MCP server.
 Keep the skill and server versions in sync when upgrading.
@@ -82,9 +92,14 @@ Keep the skill and server versions in sync when upgrading.
 npx --yes rea-agents@7.1.0 setup --skill-client opencode --yes
 ```
 
-7. Install NoMachine app manually (brew cask is not working) from
-   https://download.nomachine.com/download/?id=117&platform=mac for connecting
-   to remote desktop VMs.
+### Install dotfiles
+
+```sh
+./install
+```
+
+Install [NoMachine](https://download.nomachine.com/download/?id=117&platform=mac)
+manually to connect to remote desktop VMs. The Homebrew cask is currently broken.
 
 ### Tips
 
