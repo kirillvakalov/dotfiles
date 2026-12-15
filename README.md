@@ -64,7 +64,25 @@ curl -fsSL https://opencode.ai/browse/install | bash -s -- --no-modify-path
 ./install
 ```
 
-6. Install NoMachine app manually (brew cask is not working) from
+6. Install the agent skills below.
+
+**[fframes](https://fframes.studio) for Codex, OpenCode and Antigravity**
+
+```sh
+npx --yes skills add https://fframes.studio --skill fframes-video \
+  --global --agent opencode codex antigravity-cli --copy --yes
+```
+
+**[REA](https://github.com/morluto/rea/releases/tag/rea-agents-7.1.0) for OpenCode only**
+
+[OpenCode](config/opencode/opencode.json) already starts the REA MCP server.
+Keep the skill and server versions in sync when upgrading.
+
+```sh
+npx --yes rea-agents@7.1.0 setup --skill-client opencode --yes
+```
+
+7. Install NoMachine app manually (brew cask is not working) from
    https://download.nomachine.com/download/?id=117&platform=mac for connecting
    to remote desktop VMs.
 
