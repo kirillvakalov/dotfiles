@@ -92,8 +92,7 @@ vim.api.nvim_create_autocmd('PackChanged', {
 })
 
 vim.pack.add({
-  'https://github.com/vague-theme/vague.nvim',
-  'https://github.com/Aejkatappaja/sora',
+  'https://github.com/sainnhe/everforest',
   'https://github.com/nvim-treesitter/nvim-treesitter',
   'https://github.com/mason-org/mason.nvim',
   'https://github.com/neovim/nvim-lspconfig',
@@ -107,8 +106,10 @@ vim.pack.add({
   'https://github.com/azorng/vision.nvim',
 })
 
-require('vague').setup({ italic = false })
-vim.cmd.colorscheme('vague')
+vim.g.everforest_transparent_background = 2
+vim.g.everforest_enable_italic = 0
+vim.g.everforest_disable_italic_comment = 1
+vim.cmd.colorscheme('everforest')
 
 -- https://github.com/nvim-treesitter/nvim-treesitter/blob/main/SUPPORTED_LANGUAGES.md
 require('nvim-treesitter').install({
