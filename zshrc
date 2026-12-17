@@ -43,9 +43,6 @@ RPROMPT=''
 # Initialize modules.
 source ${ZIM_HOME}/init.zsh
 
-# https://docs.atuin.sh/cli/guide/installation/#installing-the-shell-plugin
-eval "$(atuin init zsh)"
-
 # zoxide (https://github.com/ajeetdsouza/zoxide?tab=readme-ov-file#installation)
 eval "$(zoxide init zsh)"
 
@@ -72,5 +69,8 @@ export ANDROID_USER_HOME="$HOME/.android"
 export PATH="$HOMEBREW_PREFIX/share/android-commandlinetools/build-tools/35.0.0:$PATH"
 export PATH="$HOMEBREW_PREFIX/share/android-commandlinetools/emulator:$PATH"
 export PATH="$HOMEBREW_PREFIX/share/android-commandlinetools/platform-tools:$PATH"
-# OpenCode Browse
+# OpenCode Browse and Stinkpot
 export PATH="$HOME/.local/bin:$PATH"
+
+# https://tangled.org/oppi.li/stinkpot
+eval "$(stinkpot init zsh)"

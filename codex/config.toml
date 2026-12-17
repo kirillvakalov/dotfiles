@@ -25,13 +25,17 @@ trust_level = "trusted"
 [projects."/Users/kirillvakalov/Downloads"]
 trust_level = "trusted"
 
+[projects."/Users/kirillvakalov/Developer/mako-workspace"]
+trust_level = "trusted"
+
 [hooks.state]
 
 [hooks.state."/Users/kirillvakalov/.codex/hooks.json:user_prompt_submit:0:0"]
 trusted_hash = "sha256:90e3d9907424f40a0a8e392b29e878ad497dcb7bd04d5798353b9cfa9321e786"
 
 [hooks.state."/Users/kirillvakalov/.codex/hooks.json:session_start:0:0"]
-trusted_hash = "sha256:3da181f6a6d78fa2e4446bb51881bea0b4d69562eb909961fa616df84970d643"
+trusted_hash = "sha256:8d40b7e36f39d71f96c35538c0ff9b50709b7c67e550e3866621ff25e2cb1b1b"
+enabled = true
 
 [[skills.config]]
 path = "/Users/kirillvakalov/.agents/skills/reverse-engineer-anything/SKILL.md"
@@ -58,14 +62,17 @@ BROWSER_USE_TINYSKY_ENABLED = "1"
 NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = "Control the in-app browser in conjunction with the Browser Plugin."
 NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = "Control the Chrome browser in conjunction with the Chrome Plugin. Prefer this method of controlling Chrome over alternatives (such as Computer Use) unless the user explicitly mentions an alternative."
 BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-BROWSER_USE_CODEX_APP_VERSION = "26.1212.21740"
-NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/kirillvakalov/.codex/plugins/cache/openai-bundled/browser/26.1212.21740/scripts/browser-service.mjs"}'
+BROWSER_USE_CODEX_APP_VERSION = "26.1212.41730"
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/kirillvakalov/.codex/plugins/cache/openai-bundled/browser/26.1212.41730/scripts/browser-service.mjs"}'
 CODEX_CLI_PATH = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
 NODE_REPL_LAZY_TRUSTED_WORKER = "0"
 
 [mcp_servers.cua_repl]
 command = "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT"
 enabled = false
+
+[mcp_servers.mako]
+url = "https://app.mako.ai/api/mcp"
 
 [tui]
 vim_mode_default = true
@@ -94,4 +101,7 @@ enabled = false
 enabled = true
 
 [plugins."visualize@openai-bundled"]
+enabled = true
+
+[plugins."codex-app-tools@openai-bundled"]
 enabled = true

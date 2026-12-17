@@ -36,6 +36,18 @@ brew bundle
 kubectl krew upgrade && kubectl krew install ctx cnpg
 ```
 
+5. Install [Stinkpot](https://tangled.org/oppi.li/stinkpot) for Zsh history search.
+
+```sh
+(
+  set -e
+  cd "$(mktemp -d)"
+  git clone --depth 1 https://tangled.org/oppi.li/stinkpot .
+  mkdir -p "$HOME/.local/bin"
+  go build -o "$HOME/.local/bin/stinkpot" .
+)
+```
+
 ### MCP servers and agent skills
 
 #### JADX

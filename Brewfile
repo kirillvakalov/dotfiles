@@ -2,7 +2,6 @@ brew "anomalyco/tap/opencode-v2", trusted: true
 cask "antigravity-cli"
 cask "codex"
 
-brew "atuin"
 brew "btop"
 brew "diff-so-fancy"
 brew "difftastic"
