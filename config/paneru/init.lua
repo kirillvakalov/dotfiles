@@ -31,6 +31,7 @@ local function order_chrome(ws)
   local function profile(name)
     return ws:find(function(w)
       return w.bundle_id == 'com.google.Chrome'
+        and not w.floating
         and (w.title or ''):sub(-#name) == name
     end)
   end
@@ -51,3 +52,6 @@ paneru.on('window_spawned', function(event, ws)
     return order_chrome(ws:sink(event.window_id))
   end
 end)
+
+paneru.on('window_title_changed', function(_, ws) return order_chrome(ws) end)
+paneru.on('window_focused', function(_, ws) return order_chrome(ws) end)
